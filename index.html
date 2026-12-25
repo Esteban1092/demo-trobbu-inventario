@@ -258,15 +258,15 @@ const EUROPEA=[
  {producto:"Vino tinto 3V",marca:"Casa Madero",precio:890,nota:"El favorito de Villa Ceiba · 750 ml"},
  {producto:"Vino blanco Calixa",marca:"Monte Xanic",precio:980,nota:"Servir frío a 8° · 750 ml"},
  {producto:"Tequila reposado",marca:"Clase Azul",precio:2450,nota:"Botella de celebración · 750 ml"},
- {producto:"Mezcal joven",marca:"400 Conejos",precio:620,nota:"Para barra y sobremesa · 750 ml"},
- {producto:"Espumoso brut",marca:"Freixenet",precio:540,nota:"Alberca y atardecer · 750 ml"},
+ {producto:"Mezcal joven",marca:"400 Conejos",precio:640,nota:"Para barra y sobremesa · 750 ml"},
+ {producto:"Espumoso brut",marca:"Freixenet",precio:720,nota:"Alberca y atardecer · 750 ml"},
  {producto:"Champaña brut",marca:"Moët & Chandon",precio:1850,nota:"Ocasiones especiales · 750 ml"},
  {producto:"Whisky 12 años",marca:"Johnnie Walker Black",precio:1150,nota:"Barra de la villa · 750 ml"},
  {producto:"Ginebra premium",marca:"Hendrick's",precio:920,nota:"Coctelería de la casa · 750 ml"}
 ];
 let live=false, RESUMEN=null, villaFilter="Todas";
 let urgentes=[]; try{urgentes=JSON.parse(localStorage.getItem("trobbu_urgentes")||"[]")}catch(e){urgentes=[]}
-let sel={idx:0,qty:2,villa:"",pct:10};
+let sel={idx:0,qty:2,villa:"",pct:15}; /* urgente/localizada 15%; en cava 10% */
 function saveUrgentes(){try{localStorage.setItem("trobbu_urgentes",JSON.stringify(urgentes))}catch(e){}}
 
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove("show"),3000)}
@@ -387,7 +387,7 @@ function renderEuropea(){
   $("#euroForm").innerHTML=
     '<div class="kicker">CONFIRMAR SOLICITUD URGENTE</div>'+
     '<h3 style="font-size:21px;margin:10px 0 4px">'+esc(b.producto)+' · '+esc(b.marca)+'</h3>'+
-    '<p class="meta">La Europea surte y TROBBU entrega en la villa. El recargo lo define TROBBU.</p>'+
+    '<p class="meta">Ruta La Europea: precio del sistema + servicio TROBBU. Urgente/localizada 15%, en cava 10%. TROBBU entrega en la villa.</p>'+
     '<p class="meta" style="margin:16px 0 6px"><b style="color:var(--ink)">Villa destino</b></p>'+
     '<select class="field" id="euroVilla" onchange="sel.villa=this.value">'+villasUnicas().map(([v,h])=>'<option value="'+esc(v)+'" '+(v===sel.villa?"selected":"")+'>'+esc(v)+(h?" · "+esc(h):"")+'</option>').join("")+'</select>'+
     '<p class="meta" style="margin:18px 0 6px"><b style="color:var(--ink)">Cantidad</b></p>'+
@@ -395,7 +395,7 @@ function renderEuropea(){
     '<p class="meta" style="margin:18px 0 6px"><b style="color:var(--ink)">Recargo definido por TROBBU</b></p>'+
     '<div class="seg"><button class="'+(sel.pct===10?"on":"")+'" onclick="sel.pct=10;renderEuropea()">10%</button><button class="'+(sel.pct===15?"on":"")+'" onclick="sel.pct=15;renderEuropea()">15%</button></div>'+
     '<div class="calcRow"><span>'+sel.qty+' × '+money(b.precio)+'</span><span>'+money(base)+'</span></div>'+
-    '<div class="calcRow"><span>Recargo urgente '+sel.pct+'%</span><span>'+money(recargo)+'</span></div>'+
+    '<div class="calcRow"><span>Servicio TROBBU '+sel.pct+'%</span><span>'+money(recargo)+'</span></div>'+
     '<div class="calcRow total"><span>Total a cobrar</span><span>'+money(total)+'</span></div>'+
     '<button class="btn gold" style="width:100%;margin-top:16px" onclick="confirmarUrgente()">Confirmar pedido urgente</button>';
 }
